@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c9de2f'/%3E%3Cpath d='M6 5q9 11 0 22M26 5q-9 11 0 22' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<title>Tennis Gear Advisor</title>
+<style>
+:root{color-scheme:light;--green:#0f4a2c;--deep:#0b3520;--purple:#4c2274;--ink:#1b2620;--soft:#55635b;--line:#cfd8d1;--panel:#fff;--tint:#f3f6f3;--ball:#dcf047;--bad:#a3201c;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:300px 1fr;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--green)}
+aside{background:var(--panel);border-right:6px solid var(--purple);overflow:auto;padding:0 20px 20px}
+h1{font:700 1.45rem/1.15 var(--serif);color:#fff;background:var(--green);margin:0 -20px 16px;padding:22px 20px 18px;border-bottom:5px solid var(--purple)}
+h2,summary{font:700 1.05rem/1.3 var(--serif);color:var(--purple);margin:0 0 8px}
+aside p{color:var(--soft);font-size:.86rem;margin:0 0 14px}
+aside section,aside details{border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:16px}
+label{display:block;font-size:.85rem;margin:0 0 11px}
+label.check{display:flex;gap:8px;align-items:center}
+aside select,aside input:not([type=checkbox]){display:block;width:100%;margin-top:3px}
+select,input,textarea,button{font:inherit;color:inherit;background:#fff;border:1px solid #98a89d;border-radius:4px;padding:7px 9px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--purple)}
+button{cursor:pointer;color:var(--purple);border-color:var(--purple);font-weight:600}button:hover{background:#f2ecf7}button:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.go{background:var(--purple);color:#fff;min-width:80px}.go:hover{background:#371556}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#062314;border-bottom:4px solid #fff;margin:0}
+#board div{background:var(--deep);padding:9px 14px;min-width:0}
+#board dt{color:#bcd3c5;font-size:.74rem}#board dd{margin:0;color:#ffe96b;font:700 1rem/1.3 ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The lawn: mown stripes, with singles and doubles sidelines either side of the conversation. */
+#lawn{flex:1;min-height:0;position:relative;background:repeating-linear-gradient(90deg,#3c7d3a 0 90px,#357334 90px 180px)}
+#lawn::before,#lawn::after{content:"";position:absolute;top:0;bottom:0;width:44px;border:solid #ffffffd9;border-width:0 4px;pointer-events:none}
+#lawn::before{left:calc(50% - 455px)}#lawn::after{right:calc(50% - 455px)}
+#log{position:absolute;inset:0;overflow:auto;padding:24px}
+#log>*{max-width:760px;margin:0 auto 16px}
+.bot,.intro{background:var(--panel);border-radius:6px;padding:16px 18px;border-top:4px solid var(--green)}
+.intro h2{font-size:1.6rem;line-height:1.2;color:var(--green)}
+.user{background:var(--purple);color:#fff;padding:10px 14px;border-radius:6px;width:fit-content;margin-right:max(0px,calc(50% - 380px))!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.text{overflow-wrap:anywhere}.text p{margin:0 0 10px}.text ul{margin:0 0 10px;padding-left:22px}
+.status{color:var(--soft);font-size:.9rem;display:flex;align-items:center;gap:10px}.status:empty{display:none}.error{color:var(--bad)}
+.busy::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at -25% 50%,transparent 46%,#fff 47% 54%,transparent 55%),radial-gradient(circle at 125% 50%,transparent 46%,#fff 47% 54%,transparent 55%),#b9cf1c;animation:bounce .5s cubic-bezier(.3,0,.7,1) infinite alternate}
+@keyframes bounce{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.busy::before{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--tint);border:1px solid var(--line);border-radius:5px;padding:12px;font-size:.87rem;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.card strong{font:700 1rem/1.3 var(--serif)}.card span{color:var(--soft)}.card .tag{color:var(--green);font-weight:600}
+a{color:var(--purple)}.card a{display:block}.card button{margin-top:auto;align-self:start;padding:4px 10px;background:#fff}
+.starters{display:flex;flex-wrap:wrap;gap:8px}.starters button{text-align:left;font-weight:400}
+/* The net */
+#net{height:26px;flex:none;border-top:7px solid #fff;background:repeating-linear-gradient(0deg,#ffffff73 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,#ffffff73 0 1px,transparent 1px 7px),#1d3a27}
+form#ask{display:flex;gap:8px;padding:14px 24px;background:var(--green)}
+form#ask #box{flex:1;min-width:0;resize:none;height:46px;border-color:#fff}
+form#ask .go{border-color:#fff}form#ask :focus-visible{outline-color:var(--ball)}
+summary{cursor:pointer}
+@media(max-width:1230px){#lawn::before,#lawn::after{display:none}}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{border:0;border-bottom:5px solid var(--purple);max-height:50dvh;padding:0 16px 4px}h1{margin:0 -16px 10px;padding:12px 16px;font-size:1.2rem;border-bottom-width:3px}aside details{margin-bottom:8px;padding-bottom:6px}#board{grid-template-columns:repeat(3,1fr)}#board div{padding:5px 10px}#board div:nth-child(n+4){display:none}#log{padding:14px}form#ask{padding:10px 14px}}
+</style>
+</head>
+<body>
+<aside>
+<h1>Tennis Gear Advisor</h1>
+<details id="shops" open><summary>Tennis shops near you</summary>
+<form id="near"><label>ZIP code, or city and state<input id="place" maxlength="100" autocomplete="postal-code"></label>
+<div class="row"><button class="go">Find shops</button><button type="button" id="gps">Use my location</button></div></form></details>
+<details id="panel" open><summary>Your player profile</summary>
+<p>Fill in what you know, or just say it in the chat and this updates itself.</p>
+<form id="profile">
+<label>Years playing<input type="number" name="years" min="0" max="90" step="any"></label>
+<label>Level<select name="level"><option value="">Work it out from years</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+<label>Swing speed<select name="swing"><option value="">Not sure</option><option value="slow">Slow or compact</option><option value="medium">Medium</option><option value="fast">Fast, full swings</option></select></label>
+<label>Play style<select name="style"><option value="">Not sure</option><option value="aggressive baseliner">Aggressive baseliner</option><option value="counterpuncher">Counterpuncher</option><option value="all-court">All-court</option><option value="serve and volley">Serve and volley</option><option value="doubles">Mostly doubles</option></select></label>
+<label>I want more<select name="priority"><option value="">Balanced</option><option value="power">Power</option><option value="control">Control</option><option value="spin">Spin</option><option value="comfort">Comfort</option></select></label>
+<label class="check"><input type="checkbox" name="arm_pain">Elbow, wrist or shoulder pain</label>
+<label class="check"><input type="checkbox" name="breaks_strings">I break strings often</label>
+<label class="check"><input type="checkbox" name="sweaty">My hands get sweaty</label>
+<label>Court<select name="surface"><option value="">Any</option><option value="hard">Hard</option><option value="clay">Clay</option><option value="indoor">Indoor</option><option value="grass">Grass</option></select></label>
+<label class="check"><input type="checkbox" name="high_altitude">I play above 4,000 ft</label>
+<label>Shoe sizing<select name="shoe_fit"><option value="">Either</option><option value="men">Men's</option><option value="women">Women's</option></select></label>
+<label>Foot width<select name="foot"><option value="">Not sure</option><option value="narrow">Narrow</option><option value="regular">Regular</option><option value="wide">Wide</option></select></label>
+<label>Player's age<input type="number" name="age" min="3" max="100"></label>
+<label>Most to spend per item ($)<input type="number" name="budget" min="1" max="5000"></label>
+</form></details>
+<label>Ollama model<select id="model"></select></label>
+<button id="reset" type="button">Start over</button>
+</aside>
+<main>
+<dl id="board" aria-label="What I know about you"></dl>
+<div id="lawn"><div id="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div></div>
+<div id="net" aria-hidden="true"></div>
+<form id="ask"><textarea id="box" aria-label="Your question" placeholder="Ask about tennis gear"></textarea><button class="go" id="go">Send</button></form>
+</main>
+<script>
+const $=s=>document.querySelector(s),log=$('#log'),box=$('#box'),form=$('#profile');
+let messages=[],lastIds=[],busy=null;
+if(innerWidth<=760)$('#panel').open=$('#shops').open=false;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function getProfile(){const p={};for(const f of form.elements){if(!f.name)continue;if(f.type==='checkbox'){if(f.checked||f.dataset.known)p[f.name]=f.checked}else if(f.value!=='')p[f.name]=f.type==='number'?+f.value:f.value}return p}
+function setProfile(p){for(const f of form.elements){if(!(f.name in p))continue;if(f.type==='checkbox'){f.checked=p[f.name];f.dataset.known=1}else f.value=f.type==='number'?+(+p[f.name]).toFixed(2):p[f.name]}drawBoard()}
+function drawBoard(){const p=getProfile(),cap=s=>s[0].toUpperCase()+s.slice(1),y=p.years,played=y==null?'':y<1?Math.round(y*12)+' months':+y.toFixed(1)+(y===1?' year':' years');
+ $('#board').replaceChildren(...[['Level',p.level?cap(p.level):played],['Swing',p.swing&&cap(p.swing)],['Wants',p.priority&&cap(p.priority)],['Style',p.style&&cap(p.style)],['Arm',p.arm_pain==null?'':p.arm_pain?'Sore':'Healthy']].map(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v||'–'));return d}))}
+form.onchange=e=>{if(e.target.type==='checkbox')e.target.dataset.known=1;drawBoard()};
+form.onsubmit=e=>e.preventDefault();
+// Model output is untrusted: build nodes, never innerHTML.
+function bold(node,line){line.split(/\*\*(.+?)\*\*/).forEach((s,i)=>s&&node.append(i%2?el('strong','',s):s));return node}
+function render(node,text){node.replaceChildren();let ul=null;for(const raw of text.split('\n')){const line=raw.trim(),m=line.match(/^(?:[-*•+]|\d+\.)\s+(.*)/);if(!line){continue}if(m){if(!ul){ul=el('ul');node.append(ul)}ul.append(bold(el('li'),m[1]))}else{ul=null;node.append(bold(el('p'),line.replace(/^#+\s*/,'')))}}}
+function offerLinks(node,row){node.replaceChildren();for(const o of row.offers){const a=el('a','',`$${o.price.toFixed(2)} at ${o.store}${o.sold_out?' (sold out)':''}`);if(/^https:\/\//.test(o.url))a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';a.title=o.title;node.append(a)}
+ if(!row.offers.length)node.append(el('span','','Not found on the store pages checked.'));
+ if(row.failed&&row.failed.length)node.append(el('span','',`Couldn't check ${row.failed.join(', ')}.`));
+ const tw=el('a','','Look on Tennis Warehouse');tw.href='https://www.tennis-warehouse.com/';tw.target='_blank';tw.rel='noopener noreferrer';node.append(tw)}
+function drawCards(wrap,ev){const grid=el('div','cards');for(const c of ev.cards){const d=el('div','card');d.append(el('strong','',c.name),el('span','',c.best_for));
+ const spec=[c.head&&c.head+' sq in',c.weight_g&&c.weight_g+' g strung',c.stiffness&&'stiffness '+c.stiffness,c.pattern,c.material,c.kind,c.price&&'about $'+c.price.toFixed(2).replace('.00','')].filter(Boolean).join(' · ');if(spec)d.append(el('span','',spec));
+ const out=el('div');if(ev.offers[c.id])offerLinks(out,ev.offers[c.id]);else{const b=el('button','','Find prices');b.type='button';b.onclick=async()=>{b.disabled=true;b.textContent='Checking stores…';try{const r=await fetch('/api/prices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:[c.id],profile:getProfile()})}),j=await r.json();if(!r.ok)throw Error(j.error);offerLinks(out,j[c.id])}catch(e){b.disabled=false;b.textContent='Try again';b.title=e.message}};out.append(b)}
+ d.append(out);grid.append(d)}
+ for(const o of ev.others){const d=el('div','card'),out=el('div');d.append(el('strong','',o.title),out);offerLinks(out,{offers:[o]});grid.append(d)}
+ if(grid.children.length)wrap.append(grid)}
+function drawStores(wrap,r){const grid=el('div','cards'),tags={tennis:'Tennis specialist',club:'Tennis club',general:'General sports store'};
+ for(const s of r.shops){const d=el('div','card');d.append(el('strong','',s.name),el('span','tag',`${tags[s.kind]}, ${s.miles} mi`));for(const t of [s.address,s.phone,s.hours])if(t)d.append(el('span','',t));
+  for(const [u,t] of [[s.map,'Open in Google Maps'],[s.website,'Website']])if(/^https?:\/\//.test(u)){const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';d.append(a)}grid.append(d)}
+ wrap.append(grid);const p=el('p','status'),a=el('a','','Search Google Maps for more');a.href=r.search;a.target='_blank';a.rel='noopener noreferrer';p.append(a);wrap.append(p);
+ const c=el('p','status'),o=el('a','','© OpenStreetMap contributors');o.href='https://www.openstreetmap.org/copyright';o.target='_blank';o.rel='noopener noreferrer';c.append(o);wrap.append(c)}
+async function findShops(body,label){$('.intro')?.remove();const wrap=el('div','bot'),text=el('div','text'),status=el('div','status busy',`Looking for tennis shops near ${label}…`);wrap.append(text,status);log.append(wrap);log.scrollTop=log.scrollHeight;
+ try{const r=await fetch('/api/stores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json();if(!r.ok)throw Error(j.error);render(text,j.summary);status.remove();drawStores(wrap,j)}catch(e){status.className='status error';status.textContent=e.message}
+ wrap.scrollIntoView({block:'start'})}
+$('#near').onsubmit=e=>{e.preventDefault();const p=$('#place').value.trim();if(p)findShops({place:p},p);else $('#place').focus()};
+$('#gps').onclick=()=>{const b=$('#gps');b.disabled=true;const done=()=>b.disabled=false;navigator.geolocation.getCurrentPosition(p=>{done();findShops({lat:p.coords.latitude,lon:p.coords.longitude},'you')},()=>{done();$('#place').placeholder='Location is off, type a place';$('#place').focus()},{timeout:10000})};
+async function send(text){if(busy||!text.trim())return;$('.intro')?.remove();messages.push({role:'user',content:text});log.append(el('div','user',text));
+ const wrap=el('div','bot'),body=el('div','text'),status=el('div','status busy','Thinking…');wrap.append(body,status);log.append(wrap);log.scrollTop=log.scrollHeight;
+ busy=new AbortController();$('#go').textContent='Stop';let full='',cards=null,shops=null;
+ const handle=ev=>{const end=log.scrollHeight-log.scrollTop-log.clientHeight<90;
+  if(ev.type==='profile')setProfile(ev.profile);else if(ev.type==='status')status.textContent=ev.text;
+  else if(ev.type==='cards'){cards=ev;if(ev.cards.length)lastIds=ev.cards.map(c=>c.id)}
+  else if(ev.type==='stores')shops=ev;
+  else if(ev.type==='text'){status.textContent='';full+=ev.text;render(body,full)}
+  else if(ev.type==='error'){status.textContent=ev.text;status.className='status error'}
+  if(end)log.scrollTop=log.scrollHeight};
+ try{const r=await fetch('/api/chat',{method:'POST',signal:busy.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,profile:getProfile(),model:$('#model').value,last_ids:lastIds,location:$('#place').value})});
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();lines.forEach(l=>l&&handle(JSON.parse(l)))}
+ }catch(e){status.textContent=e.name==='AbortError'?'Stopped.':'Lost contact with the chatbot server. Is it still running?'}
+ status.classList.remove('busy');if(cards)drawCards(wrap,cards);if(shops)drawStores(wrap,shops);
+ if(full)messages.push({role:'assistant',content:full});else messages.pop();
+ busy=null;$('#go').textContent='Send';log.scrollTop=log.scrollHeight}
+$('#ask').onsubmit=e=>{e.preventDefault();if(busy)return busy.abort();const t=box.value;box.value='';send(t)};
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)$('#ask').requestSubmit()}};
+function intro(){log.replaceChildren();const d=el('div','intro');d.append(el('h2','','Find the gear that fits your game'),el('p','','Tell me how long you’ve played, how you swing and what you want from your game. I’ll suggest gear, check online prices and find shops near you.'));
+ const s=el('div','starters');for(const t of ['I’ve played 6 months with a slow swing. What racquet should I buy?','I have tennis elbow and play 3 times a week. Which strings and tension?','Best shoes for an aggressive baseliner with wide feet?','How much is the Babolat Pure Aero and where can I buy it?','My hands get sweaty. Which overgrip and dampener?']){const b=el('button','',t);b.type='button';b.onclick=()=>send(t);s.append(b)}d.append(s);log.append(d)}
+$('#reset').onclick=()=>{busy?.abort();messages=[];lastIds=[];form.reset();for(const f of form.elements)delete f.dataset.known;drawBoard();intro()};
+drawBoard();intro();
+fetch('/api/models').then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error);for(const m of j.models)$('#model').add(new Option(m,m,false,m===j.default))}).catch(e=>log.append(el('div','error',e.message)));
+</script>
+</body>
+</html>

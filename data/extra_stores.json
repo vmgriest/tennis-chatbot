@@ -1,0 +1,11 @@
+[
+  {
+    "name": "The Tennis & Golf Company",
+    "address": "30211 Woodward Ave, Royal Oak, MI 48073",
+    "phone": "248-435-6800",
+    "hours": "Mon-Fri 11am-7pm, Sat 10am-5pm, Sun 11am-5pm",
+    "website": "https://www.tennisracquets.com/pages/contact-us",
+    "lat": 42.51103,
+    "lon": -83.17994
+  }
+]
