@@ -1,3 +1,7 @@
+## Common technique problems
+keywords: long out net topspin spin power weak mishit shank forehand backhand serve technique
+Balls going long: usually hitting too flat or with an open racquet face. Swing low to high, finish over the shoulder, and aim higher over the net with more spin. Balls going into the net: bend the knees and start the racquet below the ball. No topspin: drop the racquet head below the ball and brush up the back of it; a semi-western grip helps. No power: turn the shoulders early, hit in front of the body and stay loose; do not muscle it with the arm. Mishits: watch the ball to contact, take small adjustment steps and prepare earlier.
+
 ## Racquet basics
 keywords: racquet racket head size weight balance swingweight stiffness flex ra specs mean
 Bigger heads (105+ sq in) are more forgiving and powerful; smaller heads (95-98) are more precise but punish off-centre hits. 100 sq in is the standard middle ground. Heavier frames are more stable but harder to swing; lighter frames are easier to swing but get pushed around by heavy balls. Swingweight is how heavy it feels in motion. Stiffness (RA): about 60 and below is flexible and comfortable, about 67 and above is crisp, powerful and harder on the arm.
@@ -69,7 +73,3 @@ A dampener mutes string ping and changes how impact feels and sounds. It does no
 ## Local shops
 keywords: shop store local stringer stringing restring pro
 A tennis specialist or club pro shop can check grip size, lend demo racquets and restring. General sports stores carry fewer models, and not all of them string. Call first to check stock, stringing turnaround and labour cost.
-
-## Common technique problems
-keywords: long out net topspin spin power weak mishit shank forehand backhand serve technique
-Balls going long: usually hitting too flat or with an open racquet face. Swing low to high, finish over the shoulder, and aim higher over the net with more spin. Balls going into the net: bend the knees and start the racquet below the ball. No topspin: drop the racquet head below the ball and brush up the back of it; a semi-western grip helps. No power: turn the shoulders early, hit in front of the body and stay loose; do not muscle it with the arm. Mishits: watch the ball to contact, take small adjustment steps and prepare earlier.
